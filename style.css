@@ -1,0 +1,239 @@
+:root{color-scheme:light;--encre:#1a1030;--nuit:#160d2b;--blanc:#fbfaff;--cobalt:#1c46d1;--rubis:#c40f38;--ambre:#f9b91c;--violet:#43188f;--large:1240px;--marge:max(5vw,18px,(100vw - var(--large))/2);--doux:cubic-bezier(.2,.8,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html,main{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:63px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanc);color:var(--encre);font:400 18px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,.gros,.logo{font-family:"Grenze Gotisch",Figtree,serif;font-weight:700;margin:0;overflow-wrap:break-word}
+h2{font-size:clamp(44px,5.6vw,84px);line-height:.98;text-wrap:balance}
+h3{margin:0;font-size:clamp(23px,1.9vw,27px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+p{margin:0;max-width:56ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+.accueil :focus-visible,.lieu :focus-visible,.reponse :focus-visible,footer :focus-visible,.voile :focus-visible{outline-color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:fixed;top:8px;left:8px;z-index:60;background:#fff;padding:12px 16px;transform:translateY(-200%)}.saut:focus{transform:none}
+.bande{padding:clamp(72px,9vw,132px) var(--marge)}
+.gros{font-size:clamp(30px,3.2vw,44px);line-height:1.05}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:2px solid var(--encre);border-radius:12px;font:700 17px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;color:var(--encre)}
+.btn.plein{background:var(--encre);color:#fff}.btn.plein:hover{background:var(--cobalt)}
+.btn.or{background:var(--ambre);border-color:var(--ambre);color:var(--encre)}.btn.or:hover{background:#ffd25c}
+.btn.trait{background:none}.btn.trait:hover{background:var(--encre);color:#fff}
+.accueil .btn.trait,.reponse .btn.trait{border-color:#fff;color:#fff}.accueil .btn.trait:hover,.reponse .btn.trait:hover{background:#fff;color:var(--encre)}
+.btn.large{width:100%}.btn:disabled{opacity:.7;cursor:wait}
+
+/* En-tête */
+.tete{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;margin-bottom:-64px;padding:0 var(--marge);background:var(--blanc)}
+.sur-accueil .tete{background:none;color:#fff}
+.logo{font-size:30px;line-height:1;color:var(--cobalt);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.sur-accueil .logo{visibility:hidden}
+.tete nav{display:flex;align-items:center;gap:clamp(8px,1.6vw,24px)}
+.tete nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 6px;text-decoration:none;font-weight:600;border-block:3px solid transparent}
+.tete nav a:not(.btn):hover,.tete nav a[aria-current]:not(.btn){border-bottom-color:currentColor}
+.tete .btn{min-height:44px;padding-block:4px}
+.burger,.fermer{display:none;width:48px;height:48px;border:0;background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer}
+
+/* Accueil : la nef et son vitrail, puis le seuil de pierre */
+.accueil{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;height:max(100svh,600px);max-height:1500px;background:var(--nuit);color:#fff;overflow:hidden}
+.nef{position:relative;overflow:hidden;min-height:0}
+#vitrail{position:absolute;left:50%;bottom:0;height:100%;width:auto;aspect-ratio:1400/620;max-width:none;transform:translateX(-50%);overflow:visible}
+.eclat{stroke:#120a24;stroke-width:5;stroke-linejoin:round;fill-opacity:var(--o)}
+.pierre{fill:none;stroke:#2b1d4d;stroke-width:11}
+.colombe path{fill:#fff;stroke:#120a24;stroke-width:4;stroke-linejoin:round}.colombe .nervure{fill:none;stroke-width:3.5}
+#portrait{position:absolute;left:50%;bottom:0;height:71%;width:auto;max-width:none;transform:translateX(-49%);filter:drop-shadow(0 0 26px #160d2bb3)}
+.seuil{position:relative;z-index:1;display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,88px);padding:clamp(14px,2.4svh,28px) var(--marge) clamp(20px,3.6svh,40px);background:var(--nuit);border-top:8px solid #2b1d4d;font-size:clamp(18px,1.35vw,21px)}
+.seuil::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 90% at 12% 0,#1c46d180,transparent),radial-gradient(34% 80% at 38% 0,#d3123f66,transparent),radial-gradient(30% 70% at 56% 0,#f9b91c59,transparent),radial-gradient(36% 90% at 84% 0,#12a57266,transparent);pointer-events:none}
+.seuil>*{position:relative}
+.titre{max-width:100%}
+h1{font-size:clamp(110px,min(17vw,30svh),300px);line-height:.8;white-space:nowrap;padding:.04em .04em .1em 0;width:max-content}
+.infos{display:grid;gap:4px;justify-items:start}
+.pour{font-weight:700;font-size:clamp(23px,2.2vw,36px);line-height:1.2;overflow-wrap:anywhere}
+.date{font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(10px,2vh,20px);max-width:none}
+
+/* Le mot et le petit frère, dans la lumière du vitrail */
+.mot{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px) clamp(32px,6vw,96px);align-items:start;overflow:hidden}
+.mot>*{position:relative}
+.lueur{position:absolute!important;inset:-10% -10% 30% 30%;background:repeating-linear-gradient(90deg,#1c46d1 0 9%,transparent 9% 11%,#d3123f 11% 20%,transparent 20% 22%,#f9b91c 22% 31%,transparent 31% 33%,#12a572 33% 42%,transparent 42% 44%);opacity:.13;filter:blur(16px);transform:skewX(-28deg);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+.mot h2{color:var(--rubis);font-size:clamp(56px,7vw,112px);line-height:.86}
+#mot{font-size:clamp(22px,2.1vw,31px);line-height:1.42;text-wrap:pretty}
+.signe{margin-top:20px;font-weight:700}
+.frere{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center;margin-top:clamp(12px,3vw,48px)}
+.frere.seul{grid-template-columns:minmax(0,1fr)}
+.fenetre{width:min(100%,400px);justify-self:end;padding:12px;background:linear-gradient(var(--cobalt),#d3123f 50%,var(--ambre))}
+.fenetre,.fenetre img,.don i,.verre{-webkit-mask:url(images/lancette.svg) 0 0/100% 100%;mask:url(images/lancette.svg) 0 0/100% 100%}
+.fenetre,.don i,.verre{clip-path:inset(1px 0 0)}
+.fenetre img{width:100%;height:auto;aspect-ratio:4/6;object-fit:cover;object-position:52% 50%}
+.frere-texte h3{font:700 clamp(38px,4vw,62px)/.95 "Grenze Gotisch",serif;letter-spacing:0;text-wrap:balance}
+blockquote{margin:20px 0 0;font-size:clamp(20px,1.7vw,25px);line-height:1.5;max-width:44ch}
+
+/* Les sept dons */
+.dons{background:var(--nuit);color:#fff}
+.dons-tete{display:grid;gap:16px;font-size:clamp(18px,1.5vw,22px)}
+.rosace{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.4vw,22px);margin-top:clamp(32px,4vw,60px);align-items:start}
+.don{display:grid;gap:14px;align-content:start;padding:0 0 8px;border:0;background:none;color:#fff;font:400 16px/1.35 Figtree,system-ui,sans-serif;text-align:center;cursor:pointer}
+.don i{display:block;aspect-ratio:100/215;background:var(--c)}
+.don svg,.verre svg{display:block;width:100%;height:100%}.don path,.verre path{stroke:#120a24;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.don-texte{display:grid;gap:4px}.don b{font:700 clamp(25px,2.1vw,33px)/1 "Grenze Gotisch",serif}
+.un .don[aria-pressed=false] i{opacity:.34}
+.don[aria-pressed=true] b{color:var(--ambre)}
+.don:hover i{filter:brightness(1.18)}
+.choisi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 28px;min-height:52px;margin:32px auto 0;scroll-margin-block:90px 110px;max-width:none;font-weight:700;font-size:clamp(20px,1.7vw,25px)}
+
+/* Programme : la flamme descend la rangée de cierges */
+.prog-tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.prog-tete p{margin-top:12px;font-size:clamp(18px,1.5vw,21px)}
+.course{position:relative;margin-top:clamp(44px,5vw,72px);--p:0}
+.cire{position:absolute;left:0;right:0;top:19px;height:6px}
+.cire::before,.cire::after{content:"";position:absolute;inset:0;background:#d9d3ea;border-radius:3px}
+.cire::after{background:linear-gradient(90deg,var(--cobalt),#d3123f 50%,var(--ambre));clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
+.flamme{position:absolute;top:-22px;left:calc(var(--p)*(100% - 34px));width:34px;height:50px;z-index:1;background:linear-gradient(#ff7a1a,#ffc42e 60%,#fff1a8);-webkit-mask:url(images/flamme.svg) 50%/contain no-repeat;mask:url(images/flamme.svg) 50%/contain no-repeat}
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
+.etapes li{position:relative;padding-top:64px}
+.etapes li::before{content:"";position:absolute;left:0;top:0;width:24px;height:44px;background:#d9d3ea;-webkit-mask:url(images/lancette.svg) 0 0/100% 100%;mask:url(images/lancette.svg) 0 0/100% 100%;transition:background-color .4s}
+.etapes li.faite::before{background-color:var(--cobalt)}
+.heure{font:700 clamp(40px,3.4vw,52px)/1 "Grenze Gotisch",serif;color:var(--cobalt);white-space:nowrap;margin-bottom:8px}
+.ou{font-weight:600;margin:6px 0 4px}
+.guide{margin-top:12px}.guide b,.guide span{font-weight:700}.guide span{white-space:nowrap}
+.aide{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.aide .btn{min-height:46px;padding:8px 18px;font-size:16px}
+
+/* Lieu */
+.lieu{background:var(--cobalt);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);color:#fff}
+.lieu .bande{display:grid;gap:10px;align-content:center;justify-items:start;padding-right:5vw}
+.lieu .gros{margin-top:18px;color:var(--ambre)}.lieu .btn{margin-top:16px}
+.lieu iframe{border:0;width:100%;height:100%;min-height:500px;background:#dfe5fa}
+
+/* Cadeau */
+.cadeau{background:var(--ambre);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(32px,6vw,96px)}
+.cadeau-texte,.reponse-texte{display:grid;gap:18px;align-content:start}
+.comptes>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:26px 0;border-top:3px dashed #1a103080}
+.comptes>div:first-child{border:0;padding-top:0}
+.comptes span{font-weight:600}
+.comptes strong{display:block;font:700 clamp(25px,2.8vw,36px)/1.3 Figtree,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.liens{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:901px){.comptes>div{display:grid;grid-template-columns:minmax(0,1fr) auto}}
+
+/* Réponse */
+.reponse{background:var(--violet);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px clamp(32px,6vw,96px);color:#fff}
+.reponse h2{color:var(--ambre)}
+form,.merci{position:relative;display:grid;gap:22px;align-content:start}
+.champ{border:0;margin:0;padding:0}
+label,legend{font-weight:700;padding:0}
+.champ>label,legend{display:block;margin-bottom:8px}
+input:not([type=radio]),select{width:100%;min-height:54px;padding:12px 16px;border:2px solid #fff;border-radius:16px;background:#fff;color:var(--encre);font:18px/1.4 Figtree,system-ui,sans-serif}
+[aria-invalid=true]{border-color:#ff8f78!important}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px}
+.choix label{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border:2px solid #8f9be0;border-radius:16px;background:#321070;cursor:pointer}
+.choix label:has(:checked){background:var(--ambre);border-color:var(--ambre);color:var(--encre)}
+.choix input{width:22px;height:22px;margin:0;accent-color:var(--encre);flex:none}
+
+.choix label{border-color:#a98be0;background:#321070}.choix label:has(:checked){background:var(--ambre);border-color:var(--ambre)}
+input:not([type=radio]),select{border-radius:12px}.choix label{border-radius:12px}
+.erreur{color:#ffd0d6;font-weight:700}.erreur:not(:empty){margin-top:6px}
+.merci h3{font:700 clamp(42px,5vw,76px)/1.05 "Grenze Gotisch",serif;overflow-wrap:anywhere;padding-bottom:.08em}.merci:focus{outline:none}
+
+/* Pied de page */
+footer{background:var(--nuit);padding:clamp(48px,6vw,84px) var(--marge);color:#fff}
+.pied{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.verre{width:min(46%,190px);aspect-ratio:100/215;margin-top:12px;background:#5a2fae;transition:background-color .5s}.verre.allume{background-color:var(--c)}
+.pied .gros{font-size:clamp(60px,7vw,100px);padding-bottom:.06em}
+.pied h2{font:700 18px/1.4 Figtree,system-ui,sans-serif}
+.pied a{display:flex;align-items:center;min-height:44px;width:fit-content}
+.petit{font-size:15px;max-width:80ch}.petit+.petit{margin-top:8px}.petit a{display:inline-flex;align-items:center;min-height:44px}
+
+.barre{display:none}
+
+/* Liste des invités */
+.gestion{max-width:1000px;margin:auto;display:grid;gap:28px;padding-top:40px}
+.gestion h1{font-size:clamp(46px,7vw,88px);line-height:1;white-space:normal;width:auto;color:var(--cobalt);padding:0}
+.gestion form{max-width:380px}.gestion input{border-color:var(--encre)!important}.gestion .erreur{color:#a4260b}
+.enligne{display:grid;gap:18px;justify-items:start}
+.chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+.chiffres div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.chiffres dd{margin:0;font:700 clamp(52px,9vw,96px)/.9 "Grenze Gotisch",serif;color:var(--cobalt)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:2px solid #d5cfe6;vertical-align:top;overflow-wrap:anywhere}th{overflow-wrap:normal}
+.retour{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+.chiffres dd{color:var(--cobalt)}
+
+/* Ouverture : le vitrail est éteint */
+.ferme{overflow:hidden}
+.voile{position:fixed;inset:0;z-index:40;display:grid;align-items:end;justify-items:center;padding:24px var(--marge) max(9svh,32px);color:#fff;background:linear-gradient(transparent 30%,#160d2bf2 68%)}
+.voile-milieu{width:min(100%,900px);display:grid;gap:clamp(18px,3.4svh,32px);justify-items:center;text-align:center}
+#voile-texte{font:700 clamp(46px,6vw,100px)/.92 "Grenze Gotisch",serif;text-wrap:balance;overflow-wrap:anywhere;max-width:none}
+.avant .seuil>*,.avant #portrait,.avant .tete{visibility:hidden}
+.avant .eclat{fill-opacity:.13}.avant .colombe{opacity:.2}.avant .seuil::before{opacity:0}
+@media(max-width:900px){
+  .burger,.fermer{display:grid;place-items:center}
+  .tete nav{position:fixed;inset:0 0 0 auto;width:min(320px,100%);flex-direction:column;align-items:stretch;gap:8px;padding:8px var(--marge) 24px 24px;background:#fff;color:var(--encre);visibility:hidden;clip-path:inset(0 0 0 100%);overflow-y:auto}
+  .tete nav.ouvert{visibility:visible;clip-path:inset(0 0 0 -100vmax);box-shadow:0 0 0 100vmax #160d2bb3}
+  .fermer{align-self:flex-end;flex:none}
+  .tete nav a:not(.btn){font-size:21px;min-height:52px}
+}
+@media(max-width:900px){.tete nav{background:var(--blanc)}}
+@media(max-width:1100px){
+  .course{padding-left:64px}
+  .cire{left:19px;right:auto;top:0;bottom:0;width:6px;height:auto}
+  .cire::before{background:#d9d3ea}
+  .cire::after{background:linear-gradient(var(--cobalt),#d3123f 50%,var(--ambre));clip-path:inset(0 0 calc(100% - var(--p)*100%) 0)}
+  .flamme{left:5px;top:calc(var(--p)*(100% - 40px) - 10px)}
+  .etapes{grid-template-columns:minmax(0,1fr);gap:48px}
+  .etapes li{padding-top:0}.etapes li::before{left:-51px;width:18px;height:34px}
+}
+@media(max-width:760px){
+  .mot,.frere,.lieu,.cadeau,.reponse,.pied{grid-template-columns:minmax(0,1fr)}
+  .fenetre{justify-self:center;width:min(74%,300px)}
+  .rosace{grid-template-columns:minmax(0,1fr);gap:6px}
+  .don{grid-template-columns:44px minmax(0,1fr);align-items:center;text-align:left;gap:18px;padding:6px 0;font-size:17px}.don b{font-size:29px}
+  .verre{display:none}
+  .lieu iframe{min-height:380px}
+  .mobile-non{display:none}.chiffres dt{font-size:15px}
+  .barre{position:fixed;z-index:18;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 8px 30px #160d2b66;transform:translateY(160%);visibility:hidden}
+  .barre.visible{transform:none;visibility:visible}
+  .barre a{display:grid;place-items:center;min-height:48px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none}
+  .barre a:first-child{background:var(--ambre)}
+  footer{padding-bottom:120px}
+}
+@media(max-width:1100px) and (orientation:portrait){
+  .accueil{height:max(100svh,540px)}
+  .seuil{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:2px;padding-top:6px}
+  .titre{width:100%;display:grid;justify-items:center}
+  h1{font-size:min(36vw,19svh);padding-inline:.03em}
+  .infos{justify-items:center;width:100%}
+  .actions{width:min(100%,520px);display:grid;grid-template-columns:1fr 1fr}.actions .btn{padding-inline:8px}
+  #voile-texte{font-size:clamp(44px,min(13vw,8svh),92px)}
+}
+@media(max-height:680px) and (max-width:480px) and (orientation:portrait){.seuil{font-size:16px;padding-bottom:12px}.pour{font-size:19px}.infos{gap:0}.actions{margin-top:8px}.actions .btn{min-height:46px;font-size:16px}}
+@media(max-height:480px) and (orientation:landscape){
+  .accueil{height:max(100svh,330px);grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}
+  .nef{grid-column:2;grid-row:1}.seuil{grid-column:1;grid-row:1;grid-template-columns:minmax(0,1fr);align-content:center;gap:4px;border-top:0;border-right:8px solid #2b1d4d;padding-right:16px;font-size:16px}
+  h1{font-size:min(17vw,104px)}.pour{font-size:20px}.infos{gap:0}.actions{margin-top:8px;flex-wrap:nowrap}.actions .btn{min-height:46px;padding-inline:12px;font-size:15px;white-space:nowrap}#voile-texte{font-size:44px}
+}
+@media(min-width:1900px){body{font-size:20px}:root{--large:1560px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(prefers-reduced-motion:no-preference){
+  .btn{transition:background-color .2s,color .2s}.tete nav{transition:clip-path .25s}.barre{transition:transform .3s,visibility .3s}
+  .eclat{transition:fill-opacity .7s var(--t,0s)}.colombe{transition:opacity .6s .1s}.seuil::before{transition:opacity 1.6s .8s}
+  .jour .colombe{animation:descendre 1.5s var(--doux) both}
+  @keyframes descendre{from{transform:translate(700px,-60px) scale(.82)}to{transform:translate(700px,124px) scale(.82)}}
+  .jour #portrait{animation:lever 1.2s 1s var(--doux) both}
+  @keyframes lever{from{opacity:0;transform:translate(-49%,16%)}}
+  .jour h1{animation:monter 1s 1.5s var(--doux) both}.jour .infos>*{animation:monter .8s 1.9s var(--doux) both}
+  @keyframes monter{from{opacity:0;transform:translateY(40px)}}
+  .nef::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(100deg,transparent 42%,#ffffff40 50%,transparent 58%);mix-blend-mode:overlay;animation:soleil 11s 3s ease-in-out infinite alternate;pointer-events:none;transform:translateX(-45%)}
+  @keyframes soleil{to{transform:translateX(45%)}}
+  .lueur{animation:glisser 14s ease-in-out infinite alternate}@keyframes glisser{to{transform:skewX(-20deg) translateX(-7%)}}
+  .monte{opacity:0;transform:translateY(34px);transition:transform .8s var(--doux),opacity .6s}.monte.la{opacity:1;transform:none}
+  .don.monte{transform:translateY(80px)}.don.monte.la{transform:none}.don i{transition:opacity .4s,filter .2s}
+  .don:nth-child(2),.etapes li:nth-child(2){transition-delay:.09s}.don:nth-child(3),.etapes li:nth-child(3){transition-delay:.18s}.don:nth-child(4),.etapes li:nth-child(4){transition-delay:.27s}.don:nth-child(5){transition-delay:.36s}.don:nth-child(6){transition-delay:.45s}.don:nth-child(7){transition-delay:.54s}
+  .flamme{animation:vaciller 1.3s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes vaciller{0%{transform:rotate(-4deg) scaleY(1)}50%{transform:rotate(3deg) scaleY(1.08)}100%{transform:rotate(-2deg) scaleY(.95)}}
+  .flotte{opacity:0;transform:translateY(90px) scale(.92);transition:transform 1.2s var(--doux),opacity .7s}.flotte.la{opacity:1;transform:none}
+  .flamme{transition:left .25s ease-out,top .25s ease-out}.cire::after{transition:clip-path .25s ease-out}
+  .voile.ouvert{pointer-events:none;opacity:0;transition:opacity .5s}
+}
+
